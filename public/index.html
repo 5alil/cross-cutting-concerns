@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross-Cutting Concerns Architect</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">CC</div>
+        <div>
+          <div class="brand-title" data-i18n="brandTitle">Concerns Architect</div>
+          <div class="brand-sub" data-i18n="brandSub">Workshop &amp; Decision Tool</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">&#9635;</span>
+          <span data-i18n="navDashboard">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="concerns">
+          <span class="nav-icon">&#9776;</span>
+          <span data-i18n="navConcerns">Concerns Inventory</span>
+        </button>
+        <button class="nav-item" data-view="dependencies">
+          <span class="nav-icon">&#8644;</span>
+          <span data-i18n="navDependencies">Dependency Map</span>
+        </button>
+        <button class="nav-item" data-view="questions">
+          <span class="nav-icon">&#10003;</span>
+          <span data-i18n="navQuestions">Question Manager</span>
+        </button>
+        <button class="nav-item" data-view="blueprint">
+          <span class="nav-icon">&#9782;</span>
+          <span data-i18n="navBlueprint">Architecture Blueprint</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-note" data-i18n="sidebarNote">Local SQLite Persistence</div>
+        <div class="sidebar-note-sub" data-i18n="sidebarNoteSub">Government Ecosystem EA</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-menu-btn" id="mobileMenuBtn" title="Toggle Navigation">&#9776;</button>
+          <div id="breadcrumbs" class="breadcrumbs">Dashboard</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn lang-toggle-btn" id="langToggleBtn" type="button">العربية</button>
+          <button class="btn btn-primary" id="globalAddConcernBtn" data-i18n="newConcernBtn">+ New Concern</button>
+        </div>
+      </header>
+
+      <main class="content" id="appContent">
+        <div class="loading-state" data-i18n="loadingApp">Loading Cross-Cutting Concerns Architect...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalBox">
+      <div class="modal-header">
+        <h3 id="modalTitle">Dialog</h3>
+        <button class="btn-icon" id="modalCloseBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ecosystem.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/concerns.js"></script>
+  <script src="/js/questions.js"></script>
+  <script src="/js/blueprint.js"></script>
+</body>
+</html>
