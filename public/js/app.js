@@ -227,7 +227,7 @@ window.App = {
                               .map(
                                 (c) => `
                                 <button class="concern-chip" data-open-concern="${c.id}">
-                                  <span>${this.esc(c.name)}</span>
+                                  <span>${this.esc(I18n.concernName(c.name))}</span>
                                   ${this.statusBadge(c.status)}
                                   <span style="font-size:11px;color:var(--text-subtle);">${c.answered_count}/${c.total_questions}</span>
                                 </button>

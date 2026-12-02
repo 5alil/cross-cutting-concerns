@@ -939,6 +939,90 @@ const SAMPLE_CONCERNS = [
       Q36: 'Yes',
       Q37: 'End-to-end / envelope / field-level encryption'
     }
+  },
+  {
+    name: 'API Management & Gateway',
+    description: 'Centralized ingress routing, TLS termination, API versioning, schema mediation, and B2B/G2G partner API exposure.',
+    category: 'Messaging & Integration',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Integration & External Mediation',
+    description: 'Standardized adapters, protocol/format translation, and outbound connectivity to external government entities and legacy systems.',
+    category: 'Messaging & Integration',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Workflow & Process Orchestration',
+    description: 'Long-running multi-step government approvals, human-in-the-loop tasks, SLA timers, and saga/state-machine coordination.',
+    category: 'Messaging & Integration',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Rate Limiting & Throttling',
+    description: 'Quota enforcement, burst control, per-tenant/IP throttling, and abuse protection across public portals and partner APIs.',
+    category: 'Resilience & Application Core',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Resilience & Fault Tolerance',
+    description: 'Standardized timeouts, retries with jitter, circuit breakers, bulkheads, and graceful fallback patterns.',
+    category: 'Resilience & Application Core',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Validation & Input Sanitization',
+    description: 'Structural/schema validation, payload sanitization, unified validation error contracts, and boundary separation from domain rules.',
+    category: 'Resilience & Application Core',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Idempotency & Distributed Locking',
+    description: 'Safe retry semantics via idempotency keys, duplicate submission prevention, and distributed concurrency control across replicas.',
+    category: 'Resilience & Application Core',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Background Jobs & Scheduling',
+    description: 'Scheduled batch processing, recurring reconciliations, deferred execution, and coordinated cron workloads.',
+    category: 'Resilience & Application Core',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Cryptography, Digital Signatures & PKI',
+    description: 'Certificate lifecycle management, XML/JSON/PDF digital signing, signature verification, timestamping, and HSM integration.',
+    category: 'Security & Identity',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Data Privacy, PII Masking & Retention',
+    description: 'Field-level encryption, PII redaction/anonymization, data classification tagging, and statutory retention/archival enforcement.',
+    category: 'Data & Storage',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Multi-Tenancy & Context Propagation',
+    description: 'Propagating correlation IDs, tenant/entity IDs, delegation context, and locale across HTTP, gRPC, and async message headers.',
+    category: 'Configuration & Governance',
+    status: 'Draft',
+    classification_confirmed: 0
+  },
+  {
+    name: 'Health Checks & Service Discovery',
+    description: 'Standardized liveness, readiness, and dependency health probes plus service registration and discovery contracts.',
+    category: 'Observability & Diagnostics',
+    status: 'Draft',
+    classification_confirmed: 0
   }
 ];
 

@@ -4,149 +4,149 @@ window.EcosystemOverview = {
     return {
       ui: isAr
         ? {
-            overviewTitle: 'نظرة عامة على معمارية المنظومة',
-            overviewSub: 'الهيكل المرجعي الذي يفصل تطبيقات الأعمال، وخدمات المنصة القابلة للنشر المستقل، وخدمات البنية التحتية، وحزم التطوير المدمجة',
-            legendApp: 'تطبيقات الأعمال',
-            legendPlatform: 'خدمات المنصة (مستقلة)',
-            legendInfra: 'البنية التحتية (مستقلة)',
-            legendLib: 'الحزم المشتركة (مدمجة)',
-            layer1Kicker: 'الطبقة 1',
-            layer1Title: 'تطبيقات الأعمال',
-            layer1Pill: 'ضمن دورة حياة التطبيق المالك',
-            layer1Desc: 'عدة تطبيقات أعمال مستقلة تستهلك قدرات المنصة المشتركة وحزم التطوير الهندسية وموارد البنية التحتية مباشرة عند المبرر المعماري.',
-            embedsSdkTag: 'تدمج حزم SDK',
-            connectorApis: 'واجهات APIs / أحداث / عقود معرّفة',
-            connectorDirectInfra: 'وصول مباشر للبنية التحتية (عند وجود مبرر معماري)',
-            layer2Kicker: 'الطبقة 2',
-            layer2Title: 'خدمات المنصة',
-            layer2Pill: 'تطبيقات برمجية قابلة للنشر المستقل',
-            layer2Desc: 'قدرات برمجية مؤسسية تُنشر وتُحدّث بشكل مستقل. تمتلك كل خدمة دورة حياة نشرها وبياناتها وعقود APIs أو الأحداث الخاصة بها.',
-            connectorInfra: 'تُستهلك من تطبيقات الأعمال وخدمات المنصة معاً',
-            layer3Kicker: 'الطبقة 3',
-            layer3Title: 'خدمات البنية التحتية',
-            layer3Pill: 'مكونات تقنية منشورة بشكل مستقل',
-            layer3Desc: 'بيئات تشغيل وموارد تقنية تأسيسية تُدار وتُنشر بشكل مستقل وتُستهلك عبر بروتوكولات قياسية.',
-            foundationKicker: 'الأساس الهندسي المشترك',
-            foundationTitle: 'المكتبات المشتركة وحزم التطوير (SDKs)',
-            foundationPill: 'مدمجة داخل العمليات — ليست خدمات منشورة مستقلة',
-            foundationDesc: 'تُوزع كحزم برمجية مُرقّمة (NuGet / npm) وتُدمج مباشرة داخل تطبيقات الأعمال وخدمات المنصة دون عملية نشر مستقلة.',
-            embeddedPkg: 'حزمة مدمجة',
-            deployTitle: 'نموذج النشر (Deployment Model)',
-            deploySub: 'كيف ترتبط التصنيفات المعمارية الأربعة بالتغليف التشغيلي وملكية النشر',
-            principlesTitle: 'المبادئ المعمارية',
-            separationTitle: 'الفصل المنطقي مقابل الفصل الفيزيائي',
-            separationSub: 'قرارات معمارية مستقلة — لا تخلط بين استقلالية النشر وتخصيص عتاد منفصل',
-            practicalExampleLabel: 'مثال عملي:',
-            practicalExampleText: 'يمكن لعدة خدمات منصة منشورة بشكل مستقل أن تتشارك نفس عنقود Kubernetes (بنية تحتية فيزيائية مشتركة) مع الحفاظ على خطوط إطلاق مستقلة وحدود موارد تشغيلية وقواعد بيانات أو مخططات (Schemas) منفصلة.'
-          }
+          overviewTitle: 'نظرة عامة على معمارية المنظومة',
+          overviewSub: 'الهيكل المرجعي الذي يفصل تطبيقات الأعمال، وخدمات المنصة القابلة للنشر المستقل، وخدمات البنية التحتية، وحزم التطوير المدمجة',
+          legendApp: 'تطبيقات الأعمال',
+          legendPlatform: 'خدمات المنصة (مستقلة)',
+          legendInfra: 'البنية التحتية (مستقلة)',
+          legendLib: 'الحزم المشتركة (مدمجة)',
+          layer1Kicker: 'الطبقة 1',
+          layer1Title: 'تطبيقات الأعمال',
+          layer1Pill: 'ضمن دورة حياة التطبيق المالك',
+          layer1Desc: 'عدة تطبيقات أعمال مستقلة تستهلك قدرات المنصة المشتركة وحزم التطوير الهندسية وموارد البنية التحتية مباشرة عند المبرر المعماري.',
+          embedsSdkTag: 'تدمج حزم SDK',
+          connectorApis: 'واجهات APIs / أحداث / عقود معرّفة',
+          connectorDirectInfra: 'وصول مباشر للبنية التحتية (عند وجود مبرر معماري)',
+          layer2Kicker: 'الطبقة 2',
+          layer2Title: 'خدمات المنصة',
+          layer2Pill: 'تطبيقات برمجية قابلة للنشر المستقل',
+          layer2Desc: 'قدرات برمجية مؤسسية تُنشر وتُحدّث بشكل مستقل. تمتلك كل خدمة دورة حياة نشرها وبياناتها وعقود APIs أو الأحداث الخاصة بها.',
+          connectorInfra: 'تُستهلك من تطبيقات الأعمال وخدمات المنصة معاً',
+          layer3Kicker: 'الطبقة 3',
+          layer3Title: 'خدمات البنية التحتية',
+          layer3Pill: 'مكونات تقنية منشورة بشكل مستقل',
+          layer3Desc: 'بيئات تشغيل وموارد تقنية تأسيسية تُدار وتُنشر بشكل مستقل وتُستهلك عبر بروتوكولات قياسية.',
+          foundationKicker: 'الأساس الهندسي المشترك',
+          foundationTitle: 'المكتبات المشتركة وحزم التطوير (SDKs)',
+          foundationPill: 'مدمجة داخل العمليات — ليست خدمات منشورة مستقلة',
+          foundationDesc: 'تُوزع كحزم برمجية مُرقّمة (NuGet / npm) وتُدمج مباشرة داخل تطبيقات الأعمال وخدمات المنصة دون عملية نشر مستقلة.',
+          embeddedPkg: 'حزمة مدمجة',
+          deployTitle: 'نموذج النشر (Deployment Model)',
+          deploySub: 'كيف ترتبط التصنيفات المعمارية الأربعة بالتغليف التشغيلي وملكية النشر',
+          principlesTitle: 'المبادئ المعمارية',
+          separationTitle: 'الفصل المنطقي مقابل الفصل الفيزيائي',
+          separationSub: 'قرارات معمارية مستقلة — لا تخلط بين استقلالية النشر وتخصيص عتاد منفصل',
+          practicalExampleLabel: 'مثال عملي:',
+          practicalExampleText: 'يمكن لعدة خدمات منصة منشورة بشكل مستقل أن تتشارك نفس عنقود Kubernetes (بنية تحتية فيزيائية مشتركة) مع الحفاظ على خطوط إطلاق مستقلة وحدود موارد تشغيلية وقواعد بيانات أو مخططات (Schemas) منفصلة.'
+        }
         : {
-            overviewTitle: 'Ecosystem Architecture Overview',
-            overviewSub: 'Reference structure separating Business Applications, independently deployable Platform Services, Infrastructure Services, and embedded Engineering SDKs',
-            legendApp: 'Business Apps',
-            legendPlatform: 'Platform Services (Independent)',
-            legendInfra: 'Infrastructure (Independent)',
-            legendLib: 'Shared SDKs (Embedded)',
-            layer1Kicker: 'Layer 1',
-            layer1Title: 'Business Applications',
-            layer1Pill: 'Owning Application Lifecycle',
-            layer1Desc: 'Multiple independent business applications consuming shared platform capabilities, shared engineering SDKs, and direct infrastructure resources where justified.',
-            embedsSdkTag: 'Embeds SDKs',
-            connectorApis: 'APIs / Events / Contracts',
-            connectorDirectInfra: 'Direct Infrastructure Access (when architecturally justified)',
-            layer2Kicker: 'Layer 2',
-            layer2Title: 'Platform Services',
-            layer2Pill: 'Independently Deployable Applications',
-            layer2Desc: 'Independently deployed enterprise software capabilities. Each service owns its deployment lifecycle, domain state, and API/event contracts.',
-            connectorInfra: 'Consumed by both Business Applications & Platform Services',
-            layer3Kicker: 'Layer 3',
-            layer3Title: 'Infrastructure Services',
-            layer3Pill: 'Independently Deployed Technical Components',
-            layer3Desc: 'Foundational technical runtimes and managed resources operated independently, consumed via standard protocols by applications and platform services.',
-            foundationKicker: 'Shared Engineering Foundation',
-            foundationTitle: 'Shared Libraries & SDKs',
-            foundationPill: 'Embedded In-Process — NOT Deployed Services',
-            foundationDesc: 'Distributed as versioned packages (NuGet / npm) and compiled directly inside Business Applications and Platform Services. No separate runtime deployment.',
-            embeddedPkg: 'Embedded Package',
-            deployTitle: 'Deployment Model',
-            deploySub: 'How the four architectural classifications map to runtime packaging and deployment ownership',
-            principlesTitle: 'Architectural Principles',
-            separationTitle: 'Logical vs. Physical Separation',
-            separationSub: 'Independent architectural decisions — do not conflate deployment independence with dedicated hardware',
-            practicalExampleLabel: 'Practical Example:',
-            practicalExampleText: 'Multiple independently deployed Platform Services can share the same Kubernetes cluster (shared physical infrastructure) while maintaining separate release pipelines, runtime resource limits, and dedicated databases or schemas.'
-          },
+          overviewTitle: 'Ecosystem Architecture Overview',
+          overviewSub: 'Reference structure separating Business Applications, independently deployable Platform Services, Infrastructure Services, and embedded Engineering SDKs',
+          legendApp: 'Business Apps',
+          legendPlatform: 'Platform Services (Independent)',
+          legendInfra: 'Infrastructure (Independent)',
+          legendLib: 'Shared SDKs (Embedded)',
+          layer1Kicker: 'Layer 1',
+          layer1Title: 'Business Applications',
+          layer1Pill: 'Owning Application Lifecycle',
+          layer1Desc: 'Multiple independent business applications consuming shared platform capabilities, shared engineering SDKs, and direct infrastructure resources where justified.',
+          embedsSdkTag: 'Embeds SDKs',
+          connectorApis: 'APIs / Events / Contracts / gRPC',
+          connectorDirectInfra: 'Direct Infrastructure Access (when architecturally justified)',
+          layer2Kicker: 'Layer 2',
+          layer2Title: 'Platform Services',
+          layer2Pill: 'Independently Deployable Applications',
+          layer2Desc: 'Independently deployed enterprise software capabilities. Each service owns its deployment lifecycle, domain state, and API/event contracts.',
+          connectorInfra: 'Consumed by both Business Applications & Platform Services',
+          layer3Kicker: 'Layer 3',
+          layer3Title: 'Infrastructure Services',
+          layer3Pill: 'Independently Deployed Technical Components',
+          layer3Desc: 'Foundational technical runtimes and managed resources operated independently, consumed via standard protocols by applications and platform services.',
+          foundationKicker: 'Shared Engineering Foundation',
+          foundationTitle: 'Shared Libraries & SDKs',
+          foundationPill: 'Embedded In-Process — NOT Deployed Services',
+          foundationDesc: 'Distributed as versioned packages (NuGet / npm) and compiled directly inside Business Applications and Platform Services. No separate runtime deployment.',
+          embeddedPkg: 'Embedded Package',
+          deployTitle: 'Deployment Model',
+          deploySub: 'How the four architectural classifications map to runtime packaging and deployment ownership',
+          principlesTitle: 'Architectural Principles',
+          separationTitle: 'Logical vs. Physical Separation',
+          separationSub: 'Independent architectural decisions — do not conflate deployment independence with dedicated hardware',
+          practicalExampleLabel: 'Practical Example:',
+          practicalExampleText: 'Multiple independently deployed Platform Services can share the same Kubernetes cluster (shared physical infrastructure) while maintaining separate release pipelines, runtime resource limits, and dedicated databases or schemas.'
+        },
 
       businessApplications: isAr
         ? [
-            { name: 'التطبيق أ (Application A)', tag: 'بوابة المستفيدين' },
-            { name: 'التطبيق ب (Application B)', tag: 'الامتثال والتراخيص' },
-            { name: 'التطبيق ج (Application C)', tag: 'إدارة الحالات' },
-            { name: 'تطبيقات مستقبلية', tag: 'نطاقات قادمة', dashed: true }
-          ]
+          { name: 'التطبيق أ (Application A)', tag: 'بوابة المستفيدين' },
+          { name: 'التطبيق ب (Application B)', tag: 'الامتثال والتراخيص' },
+          { name: 'التطبيق ج (Application C)', tag: 'إدارة الحالات' },
+          { name: 'تطبيقات مستقبلية', tag: 'نطاقات قادمة', dashed: true }
+        ]
         : [
-            { name: 'Application A', tag: 'Citizen Portal' },
-            { name: 'Application B', tag: 'Compliance & Licensing' },
-            { name: 'Application C', tag: 'Case Management' },
-            { name: 'Future Applications', tag: 'Upcoming Domains', dashed: true }
-          ],
+          { name: 'Application A', tag: 'Citizen Portal' },
+          { name: 'Application B', tag: 'Compliance & Licensing' },
+          { name: 'Application C', tag: 'Case Management' },
+          { name: 'Future Applications', tag: 'Upcoming Domains', dashed: true }
+        ],
 
       platformServices: isAr
         ? [
-            { name: 'منصة الهوية', concernMatch: 'Identity Management', contract: 'OIDC / OAuth2 API' },
-            { name: 'منصة التفويض والصلاحيات', concernMatch: 'Authorization', contract: 'Policy / RBAC API' },
-            { name: 'منصة الإشعارات', concernMatch: 'Notifications', contract: 'أحداث غير متزامنة و API' },
-            { name: 'منصة إدارة الوثائق', concernMatch: 'Document Management', contract: 'REST وروابط موقعة' },
-            { name: 'منصة سير العمل', concernMatch: null, contract: 'تنسيق العمليات والأحداث' },
-            { name: 'منصة التكامل', concernMatch: null, contract: 'بوابة وموائمات التكامل' },
-            { name: 'منصة الإعدادات', concernMatch: 'Configuration Management', contract: 'API الإعدادات والتحديث' }
-          ]
+          { name: 'منصة الهوية', concernMatch: 'Identity Management', contract: 'OIDC / OAuth2 API' },
+          { name: 'منصة التفويض والصلاحيات', concernMatch: 'Authorization', contract: 'Policy / RBAC API' },
+          { name: 'منصة الإشعارات', concernMatch: 'Notifications', contract: 'أحداث غير متزامنة و API' },
+          { name: 'منصة إدارة الوثائق', concernMatch: 'Document Management', contract: 'REST وروابط موقعة' },
+          { name: 'منصة سير العمل', concernMatch: 'Workflow & Process Orchestration', contract: 'تنسيق العمليات والأحداث' },
+          { name: 'منصة التكامل', concernMatch: 'Integration & External Mediation', contract: 'بوابة وموائمات التكامل' },
+          { name: 'منصة الإعدادات', concernMatch: 'Configuration Management', contract: 'API الإعدادات والتحديث' }
+        ]
         : [
-            { name: 'Identity Platform', concernMatch: 'Identity Management', contract: 'OIDC / OAuth2 API' },
-            { name: 'Authorization Platform', concernMatch: 'Authorization', contract: 'Policy / RBAC API' },
-            { name: 'Notification Platform', concernMatch: 'Notifications', contract: 'Async Events & API' },
-            { name: 'Document Management Platform', concernMatch: 'Document Management', contract: 'REST & Pre-signed URLs' },
-            { name: 'Workflow Platform', concernMatch: null, contract: 'Orchestration API & Events' },
-            { name: 'Integration Platform', concernMatch: null, contract: 'Gateway & Adapters' },
-            { name: 'Configuration Platform', concernMatch: 'Configuration Management', contract: 'Config API & Push' }
-          ],
+          { name: 'Identity Platform', concernMatch: 'Identity Management', contract: 'OIDC / OAuth2 API' },
+          { name: 'Authorization Platform', concernMatch: 'Authorization', contract: 'Policy / RBAC API' },
+          { name: 'Notification Platform', concernMatch: 'Notifications', contract: 'Async Events & API' },
+          { name: 'Document Management Platform', concernMatch: 'Document Management', contract: 'REST & Pre-signed URLs' },
+          { name: 'Workflow Platform', concernMatch: 'Workflow & Process Orchestration', contract: 'Orchestration API & Events' },
+          { name: 'Integration Platform', concernMatch: 'Integration & External Mediation', contract: 'Gateway & Adapters' },
+          { name: 'Configuration Platform', concernMatch: 'Configuration Management', contract: 'Config API & Push' }
+        ],
 
       infrastructureServices: isAr
         ? [
-            { name: 'بنية قواعد البيانات', detail: 'عناقيد PostgreSQL / SQL' },
-            { name: 'التخزين المؤقت الموزع (Redis)', detail: 'مخزن مفاتيح فائق السرعة' },
-            { name: 'وسيط الرسائل (RabbitMQ / Kafka)', detail: 'طوابير دائمة ونشر/اشتراك' },
-            { name: 'تخزين الكائنات (Object Storage)', detail: 'مخزن ملفات متوافق مع S3' },
-            { name: 'بنية المراقبة والرصد', detail: 'تخزين السجلات والمقاييس والتتبع' },
-            { name: 'منسّق الحاويات (Orchestration)', detail: 'Kubernetes / شبكة التشغيل' }
-          ]
+          { name: 'بنية قواعد البيانات', detail: 'عناقيد PostgreSQL / SQL' },
+          { name: 'التخزين المؤقت الموزع (Redis)', detail: 'مخزن مفاتيح فائق السرعة' },
+          { name: 'وسيط الرسائل (RabbitMQ / Kafka)', detail: 'طوابير دائمة ونشر/اشتراك' },
+          { name: 'تخزين الكائنات (Object Storage)', detail: 'مخزن ملفات متوافق مع S3' },
+          { name: 'بنية المراقبة والرصد', detail: 'تخزين السجلات والمقاييس والتتبع' },
+          { name: 'منسّق الحاويات (Orchestration)', detail: 'Kubernetes / شبكة التشغيل' }
+        ]
         : [
-            { name: 'Database Infrastructure', detail: 'PostgreSQL / SQL Clusters' },
-            { name: 'Distributed Cache (Redis)', detail: 'Low-latency Key-Value Store' },
-            { name: 'Message Broker (RabbitMQ / Kafka)', detail: 'Durable Pub/Sub & Queues' },
-            { name: 'Object Storage', detail: 'S3-Compatible Blob Store' },
-            { name: 'Observability Infrastructure', detail: 'Logs, Metrics & Traces Store' },
-            { name: 'Container Orchestration', detail: 'Kubernetes / Runtime Mesh' }
-          ],
+          { name: 'Database Infrastructure', detail: 'PostgreSQL / SQL Clusters' },
+          { name: 'Distributed Cache (Redis)', detail: 'Low-latency Key-Value Store' },
+          { name: 'Message Broker (RabbitMQ / Kafka)', detail: 'Durable Pub/Sub & Queues' },
+          { name: 'Object Storage', detail: 'S3-Compatible Blob Store' },
+          { name: 'Observability Infrastructure', detail: 'Logs, Metrics & Traces Store' },
+          { name: 'Container Orchestration', detail: 'Kubernetes / Runtime Mesh' }
+        ],
 
       sharedFoundation: isAr
         ? [
-            { name: 'حزمة السجلات (Logging SDK)', concernMatch: 'Logging' },
-            { name: 'حزمة المراقبة (Observability SDK)', concernMatch: 'Observability' },
-            { name: 'مكتبات الأمن', concernMatch: null },
-            { name: 'معالجة الاستثناءات', concernMatch: 'Exception Handling' },
-            { name: 'مكتبات التحقق (Validation)', concernMatch: null },
-            { name: 'معايير واجهات API', concernMatch: null },
-            { name: 'العقود المشتركة', concernMatch: null }
-          ]
+          { name: 'حزمة السجلات (Logging SDK)', concernMatch: 'Logging' },
+          { name: 'حزمة المراقبة (Observability SDK)', concernMatch: 'Observability' },
+          { name: 'مكتبات الأمن', concernMatch: null },
+          { name: 'معالجة الاستثناءات', concernMatch: 'Exception Handling' },
+          { name: 'مكتبات التحقق (Validation)', concernMatch: 'Validation & Input Sanitization' },
+          { name: 'معايير واجهات API', concernMatch: null },
+          { name: 'العقود المشتركة', concernMatch: null }
+        ]
         : [
-            { name: 'Logging SDK', concernMatch: 'Logging' },
-            { name: 'Observability SDK', concernMatch: 'Observability' },
-            { name: 'Security Libraries', concernMatch: null },
-            { name: 'Exception Handling', concernMatch: 'Exception Handling' },
-            { name: 'Validation Libraries', concernMatch: null },
-            { name: 'API Standards', concernMatch: null },
-            { name: 'Common Contracts', concernMatch: null }
-          ],
+          { name: 'Logging SDK', concernMatch: 'Logging' },
+          { name: 'Observability SDK', concernMatch: 'Observability' },
+          { name: 'Security Libraries', concernMatch: null },
+          { name: 'Exception Handling', concernMatch: 'Exception Handling' },
+          { name: 'Validation Libraries', concernMatch: 'Validation & Input Sanitization' },
+          { name: 'API Standards', concernMatch: null },
+          { name: 'Common Contracts', concernMatch: null }
+        ],
 
       deploymentModels: [
         {
@@ -189,39 +189,39 @@ window.EcosystemOverview = {
 
       principles: isAr
         ? [
-            { num: 1, title: 'النشر المستقل', desc: 'تمتلك مكونات المنصة والبنية التحتية دورات حياة نشر مستقلة.' },
-            { num: 2, title: 'البنية التحتية المشتركة', desc: 'الاستقلالية في النشر لا تتطلب بالضرورة بنية تحتية فيزيائية منفصلة.' },
-            { num: 3, title: 'الحوكمة المركزية', desc: 'تلتزم القدرات المشتركة بمعايير وضوابط موحدة على مستوى المنظومة.' },
-            { num: 4, title: 'التنفيذ الموزع', desc: 'تجنب الاعتماديات التشغيلية المركزية غير الضرورية في المسار الحرج.' },
-            { num: 5, title: 'الارتباط المرن (Loose Coupling)', desc: 'تتواصل التطبيقات عبر عقود وواجهات معرّفة ومستقرة.' },
-            { num: 6, title: 'ملكية البيانات', desc: 'لكل خدمة منصة ولكل تطبيق حدود واضحة ومحددة لملكية البيانات.' },
-            { num: 7, title: 'الأداء أولاً', desc: 'تقليل الاتصال الشبكي والاعتماديات المتزامنة غير اللازمة.' }
-          ]
+          { num: 1, title: 'النشر المستقل', desc: 'تمتلك مكونات المنصة والبنية التحتية دورات حياة نشر مستقلة.' },
+          { num: 2, title: 'البنية التحتية المشتركة', desc: 'الاستقلالية في النشر لا تتطلب بالضرورة بنية تحتية فيزيائية منفصلة.' },
+          { num: 3, title: 'الحوكمة المركزية', desc: 'تلتزم القدرات المشتركة بمعايير وضوابط موحدة على مستوى المنظومة.' },
+          { num: 4, title: 'التنفيذ الموزع', desc: 'تجنب الاعتماديات التشغيلية المركزية غير الضرورية في المسار الحرج.' },
+          { num: 5, title: 'الارتباط المرن (Loose Coupling)', desc: 'تتواصل التطبيقات عبر عقود وواجهات معرّفة ومستقرة.' },
+          { num: 6, title: 'ملكية البيانات', desc: 'لكل خدمة منصة ولكل تطبيق حدود واضحة ومحددة لملكية البيانات.' },
+          { num: 7, title: 'الأداء أولاً', desc: 'تقليل الاتصال الشبكي والاعتماديات المتزامنة غير اللازمة.' }
+        ]
         : [
-            { num: 1, title: 'Independent Deployment', desc: 'Platform and infrastructure components have independent deployment lifecycles.' },
-            { num: 2, title: 'Shared Infrastructure', desc: 'Independent deployment does not require separate physical infrastructure.' },
-            { num: 3, title: 'Centralized Governance', desc: 'Shared capabilities follow common ecosystem standards.' },
-            { num: 4, title: 'Distributed Execution', desc: 'Avoid unnecessary centralized runtime dependencies.' },
-            { num: 5, title: 'Loose Coupling', desc: 'Applications communicate through defined contracts.' },
-            { num: 6, title: 'Data Ownership', desc: 'Each platform service and application has clearly defined data ownership.' },
-            { num: 7, title: 'Performance First', desc: 'Minimize unnecessary network communication and synchronous dependencies.' }
-          ],
+          { num: 1, title: 'Independent Deployment', desc: 'Platform and infrastructure components have independent deployment lifecycles.' },
+          { num: 2, title: 'Shared Infrastructure', desc: 'Independent deployment does not require separate physical infrastructure.' },
+          { num: 3, title: 'Centralized Governance', desc: 'Shared capabilities follow common ecosystem standards.' },
+          { num: 4, title: 'Distributed Execution', desc: 'Avoid unnecessary centralized runtime dependencies.' },
+          { num: 5, title: 'Loose Coupling', desc: 'Applications communicate through defined contracts.' },
+          { num: 6, title: 'Data Ownership', desc: 'Each platform service and application has clearly defined data ownership.' },
+          { num: 7, title: 'Performance First', desc: 'Minimize unnecessary network communication and synchronous dependencies.' }
+        ],
 
       separationDimensions: isAr
         ? [
-            { name: 'الفصل المنطقي', desc: 'استقلالية المسؤوليات والملكية الهندسية.', badge: 'الملكية والحدود' },
-            { name: 'فصل النشر', desc: 'استقلالية دورة الإطلاق والنشر والتحديث.', badge: 'وتيرة الإطلاق' },
-            { name: 'العزل التشغيلي', desc: 'استقلالية تخصيص الموارد وحدود التنفيذ.', badge: 'المعالج والذاكرة' },
-            { name: 'عزل البيانات', desc: 'استقلالية ملكية البيانات وضوابط الوصول.', badge: 'المخططات والقواعد' },
-            { name: 'الفصل الفيزيائي', desc: 'خوادم أو عناقيد أو بنية تحتية منفصلة فعلياً.', badge: 'العتاد والعناقيد' }
-          ]
+          { name: 'الفصل المنطقي', desc: 'استقلالية المسؤوليات والملكية الهندسية.', badge: 'الملكية والحدود' },
+          { name: 'فصل النشر', desc: 'استقلالية دورة الإطلاق والنشر والتحديث.', badge: 'وتيرة الإطلاق' },
+          { name: 'العزل التشغيلي', desc: 'استقلالية تخصيص الموارد وحدود التنفيذ.', badge: 'المعالج والذاكرة' },
+          { name: 'عزل البيانات', desc: 'استقلالية ملكية البيانات وضوابط الوصول.', badge: 'المخططات والقواعد' },
+          { name: 'الفصل الفيزيائي', desc: 'خوادم أو عناقيد أو بنية تحتية منفصلة فعلياً.', badge: 'العتاد والعناقيد' }
+        ]
         : [
-            { name: 'Logical Separation', desc: 'Independent responsibilities and ownership.', badge: 'Ownership & Boundaries' },
-            { name: 'Deployment Separation', desc: 'Independent release and deployment lifecycle.', badge: 'Release Cadence' },
-            { name: 'Runtime Isolation', desc: 'Independent resource allocation and execution boundaries.', badge: 'Compute & Memory' },
-            { name: 'Data Isolation', desc: 'Independent ownership and access boundaries.', badge: 'Schemas & Databases' },
-            { name: 'Physical Separation', desc: 'Separate servers, clusters, or infrastructure.', badge: 'Hardware / Clusters' }
-          ]
+          { name: 'Logical Separation', desc: 'Independent responsibilities and ownership.', badge: 'Ownership & Boundaries' },
+          { name: 'Deployment Separation', desc: 'Independent release and deployment lifecycle.', badge: 'Release Cadence' },
+          { name: 'Runtime Isolation', desc: 'Independent resource allocation and execution boundaries.', badge: 'Compute & Memory' },
+          { name: 'Data Isolation', desc: 'Independent ownership and access boundaries.', badge: 'Schemas & Databases' },
+          { name: 'Physical Separation', desc: 'Separate servers, clusters, or infrastructure.', badge: 'Hardware / Clusters' }
+        ]
     };
   },
 
@@ -276,8 +276,8 @@ window.EcosystemOverview = {
                   <div class="arch-layer-desc">${App.esc(u.layer1Desc)}</div>
                   <div class="arch-nodes-grid grid-4">
                     ${c.businessApplications
-                      .map((a) => renderLinkChip(a.name, `${a.tag} · ${u.embedsSdkTag}`, 'node-app', null, a.dashed))
-                      .join('')}
+        .map((a) => renderLinkChip(a.name, `${a.tag} · ${u.embedsSdkTag}`, 'node-app', null, a.dashed))
+        .join('')}
                   </div>
                 </div>
 
@@ -305,8 +305,8 @@ window.EcosystemOverview = {
                   <div class="arch-layer-desc">${App.esc(u.layer2Desc)}</div>
                   <div class="arch-nodes-grid grid-platform">
                     ${c.platformServices
-                      .map((p) => renderLinkChip(p.name, `${p.contract} · ${u.embedsSdkTag}`, 'node-platform', p.concernMatch))
-                      .join('')}
+        .map((p) => renderLinkChip(p.name, `${p.contract} · ${u.embedsSdkTag}`, 'node-platform', p.concernMatch))
+        .join('')}
                   </div>
                 </div>
 
@@ -330,8 +330,8 @@ window.EcosystemOverview = {
                   <div class="arch-layer-desc">${App.esc(u.layer3Desc)}</div>
                   <div class="arch-nodes-grid grid-3">
                     ${c.infrastructureServices
-                      .map((inf) => renderLinkChip(inf.name, inf.detail, 'node-infra'))
-                      .join('')}
+        .map((inf) => renderLinkChip(inf.name, inf.detail, 'node-infra'))
+        .join('')}
                   </div>
                 </div>
               </div>
@@ -348,8 +348,8 @@ window.EcosystemOverview = {
                 <div class="arch-layer-desc">${App.esc(u.foundationDesc)}</div>
                 <div class="arch-nodes-grid grid-sdk">
                   ${c.sharedFoundation
-                    .map((sdk) => renderLinkChip(sdk.name, u.embeddedPkg, 'node-lib', sdk.concernMatch))
-                    .join('')}
+        .map((sdk) => renderLinkChip(sdk.name, u.embeddedPkg, 'node-lib', sdk.concernMatch))
+        .join('')}
                 </div>
               </div>
             </div>
@@ -367,8 +367,8 @@ window.EcosystemOverview = {
           <div class="card-body">
             <div class="deployment-grid">
               ${c.deploymentModels
-                .map(
-                  (dm) => `
+        .map(
+          (dm) => `
                   <div class="deploy-card deploy-${dm.theme}">
                     <div class="deploy-card-top">
                       <div class="deploy-icon icon-${dm.theme}">${dm.icon}</div>
@@ -378,8 +378,8 @@ window.EcosystemOverview = {
                     <div class="deploy-desc">${App.esc(dm.description)}</div>
                   </div>
                 `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </div>
@@ -393,8 +393,8 @@ window.EcosystemOverview = {
             <div class="card-body">
               <div class="principles-list">
                 ${c.principles
-                  .map(
-                    (p) => `
+        .map(
+          (p) => `
                     <div class="principle-item">
                       <div class="principle-num">${p.num}</div>
                       <div>
@@ -403,8 +403,8 @@ window.EcosystemOverview = {
                       </div>
                     </div>
                   `
-                  )
-                  .join('')}
+        )
+        .join('')}
               </div>
             </div>
           </div>
@@ -419,8 +419,8 @@ window.EcosystemOverview = {
             <div class="card-body">
               <div class="separation-list">
                 ${c.separationDimensions
-                  .map(
-                    (s) => `
+        .map(
+          (s) => `
                     <div class="separation-item">
                       <div class="separation-head">
                         <strong>${App.esc(s.name)}</strong>
@@ -429,8 +429,8 @@ window.EcosystemOverview = {
                       <div class="separation-desc">${App.esc(s.desc)}</div>
                     </div>
                   `
-                  )
-                  .join('')}
+        )
+        .join('')}
               </div>
               <div class="alert alert-info" style="margin-top:12px;margin-bottom:0;">
                 <strong>${App.esc(u.practicalExampleLabel)}</strong> ${App.esc(u.practicalExampleText)}

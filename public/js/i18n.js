@@ -88,6 +88,127 @@ window.I18n = {
     return val;
   },
 
+  concernName(name) {
+    if (this.lang === 'ar' && name && this.concernsAr[name]?.name) {
+      return this.concernsAr[name].name;
+    }
+    return name;
+  },
+
+  concernDesc(name, fallback = '') {
+    if (this.lang === 'ar' && name && this.concernsAr[name]?.desc) {
+      return this.concernsAr[name].desc;
+    }
+    return fallback;
+  },
+
+  concernsAr: {
+    'Identity Management': {
+      name: 'إدارة الهوية (Identity Management)',
+      desc: 'المصادقة المركزية، وتسجيل الدخول الموحد (SSO)، وإصدار الرموز، وإدارة دورة حياة هوية المستخدمين والخدمات عبر المنظومة الحكومية.'
+    },
+    Authorization: {
+      name: 'التفويض والصلاحيات (Authorization)',
+      desc: 'تقييم سياسات التحكم بالوصول المبني على الأدوار والسمات (RBAC/ABAC) عبر الخدمات وواجهات البرمجة.'
+    },
+    Auditing: {
+      name: 'التدقيق (Auditing)',
+      desc: 'تسجيل واستعلام غير قابل للتلاعب للإجراءات الأمنية والامتثالية والحرجة للأنظمة والمستخدمين.'
+    },
+    Logging: {
+      name: 'تسجيل الأحداث (Logging)',
+      desc: 'توحيد السجلات المهيكلة، وتمرير معرف الترابط (Correlation ID)، ومعايير ترحيل السجلات عبر خدمات Node.js و.NET.'
+    },
+    Caching: {
+      name: 'التخزين المؤقت (Caching)',
+      desc: 'بنية وأنماط التخزين المؤقت الموزع والمحلي لتقليل الحمل على قواعد البيانات وتحسين زمن الاستجابة.'
+    },
+    Messaging: {
+      name: 'المراسلة غير المتزامنة (Messaging)',
+      desc: 'ناقل الأحداث غير المتزامن ووسيط الرسائل الموثوق للتكامل المرن بين الخدمات.'
+    },
+    'Configuration Management': {
+      name: 'إدارة الإعدادات (Configuration Management)',
+      desc: 'توزيع وإدارة الإعدادات المركزية والديناميكية والخاصة بكل بيئة تشغيل للتطبيقات.'
+    },
+    'Document Management': {
+      name: 'إدارة الوثائق (Document Management)',
+      desc: 'رفع الوثائق والمرفقات الحكومية وفحصها أمنياً وفهرسة بياناتها الوصفية وإدارة إصداراتها واسترجاعها بأمان.'
+    },
+    Notifications: {
+      name: 'الإشعارات (Notifications)',
+      desc: 'إرسال الإشعارات متعددة القنوات (البريد، الرسائل القصيرة، الإشعارات الفورية، داخل التطبيق) مع القوالب وتتبع التسليم.'
+    },
+    'Exception Handling': {
+      name: 'معالجة الاستثناءات (Exception Handling)',
+      desc: 'تصنيف الأخطاء بشكل موحد، وصيغة RFC 7807 ProblemDetails، وتعقيم رسائل الخطأ الآمنة عبر واجهات API.'
+    },
+    Observability: {
+      name: 'المراقبة والرصد (Observability)',
+      desc: 'التتبع الموزع، وجمع المقاييس، وفحوصات الجاهزية، ولوحات القياس التليمتري الموحدة.'
+    },
+    Localization: {
+      name: 'التوطين وتعدد اللغات (Localization)',
+      desc: 'إدارة الموارد متعددة اللغات (العربية/الإنجليزية)، والتنسيق المحلي، ودعم اتجاه RTL/LTR.'
+    },
+    'Feature Management': {
+      name: 'إدارة الميزات (Feature Management)',
+      desc: 'أعلام الميزات (Feature Flags)، والإطلاق التدريجي، وتبديل القدرات وقت التشغيل دون إعادة نشر التطبيقات.'
+    },
+    'Secrets Management': {
+      name: 'إدارة الأسرار (Secrets Management)',
+      desc: 'التخزين الآمن، والتدوير، والحقن وقت التشغيل لبيانات اعتماد قواعد البيانات ومفاتيح API والشهادات.'
+    },
+    'API Management & Gateway': {
+      name: 'إدارة واجهات البرمجة والبوابة (API Gateway)',
+      desc: 'التوجيه المركزي للطلبات، وإنهاء TLS، وإدارة إصدارات API، ومواءمة المخططات، وإتاحة واجهات الشركاء B2B/G2G.'
+    },
+    'Integration & External Mediation': {
+      name: 'التكامل والوساطة الخارجية (Integration)',
+      desc: 'موائمات قياسية، وتحويل البروتوكولات والصيغ، والربط الصادر مع الجهات الحكومية والأنظمة الإرثية.'
+    },
+    'Workflow & Process Orchestration': {
+      name: 'تنسيق سير العمل والعمليات (Workflow)',
+      desc: 'مسارات الموافقات الحكومية طويلة الأمد، والمهام البشرية، ومؤقتات SLA، وتنسيق الساغا وآلات الحالة.'
+    },
+    'Rate Limiting & Throttling': {
+      name: 'تحديد المعدل والحصص (Rate Limiting)',
+      desc: 'فرض الحصص، والتحكم بالذروات، والتقييد حسب المستأجر أو العنوان، والحماية من إساءة الاستخدام.'
+    },
+    'Resilience & Fault Tolerance': {
+      name: 'المرونة وتحمل الأعطال (Resilience)',
+      desc: 'توحيد المهلات الزمنية، وإعادة المحاولة، وقواطع الدائرة، وعزل الموارد، وآليات التدهور الرشيق.'
+    },
+    'Validation & Input Sanitization': {
+      name: 'التحقق وتعقيم المدخلات (Validation)',
+      desc: 'التحقق الهيكلي ومن مخططات البيانات، وتعقيم المدخلات، وتوحيد عقود أخطاء التحقق، وفصلها عن قواعد النطاق.'
+    },
+    'Idempotency & Distributed Locking': {
+      name: 'عدم التكرار والأقفال الموزعة (Idempotency)',
+      desc: 'دلالات إعادة المحاولة الآمنة عبر مفاتيح عدم التكرار، ومنع الإرسال المكرر، والتحكم بالتزامن الموزع.'
+    },
+    'Background Jobs & Scheduling': {
+      name: 'المهام الخلفية والجدولة (Background Jobs)',
+      desc: 'معالجة الدفعات المجدولة، والمطابقات الدورية، والتنفيذ المؤجل، وتنسيق المهام الموزعة.'
+    },
+    'Cryptography, Digital Signatures & PKI': {
+      name: 'التشفير والتوقيع الرقمي والبنية التحتية للمفاتيح (PKI)',
+      desc: 'إدارة دورة حياة الشهادات، والتوقيع الرقمي لملفات XML/JSON/PDF، والتحقق، والختم الزمني، والتكامل مع HSM.'
+    },
+    'Data Privacy, PII Masking & Retention': {
+      name: 'خصوصية البيانات وإخفاء PII والاحتفاظ',
+      desc: 'التشفير على مستوى الحقول، وإخفاء البيانات الشخصية، ووسم تصنيف البيانات، وإنفاذ سياسات الاحتفاظ والأرشفة.'
+    },
+    'Multi-Tenancy & Context Propagation': {
+      name: 'تعدد المستأجرين وتمرير السياق',
+      desc: 'تمرير معرفات الترابط والمستأجر والجهة وسياق التفويض واللغة عبر ترويسات HTTP وgRPC والرسائل غير المتزامنة.'
+    },
+    'Health Checks & Service Discovery': {
+      name: 'فحوصات الجاهزية واكتشاف الخدمات',
+      desc: 'توحيد فحوصات الحياة والجاهزية والاعتماديات وعقود تسجيل الخدمات واكتشافها عبر العناقيد.'
+    }
+  },
+
   statusMap: {
     en: {
       Draft: 'Draft',
@@ -668,7 +789,19 @@ window.I18n = {
       toastQuestionSaved: 'Question saved',
       toastQuestionToggled: 'Question status updated',
       toastCopied: 'Copied blueprint to clipboard',
-      toastCopyFailed: 'Copy failed; use Download button instead.'
+      toastCopyFailed: 'Copy failed; use Download button instead.',
+
+      // EA Recommendations
+      eaRecTitle: 'Senior EA Architect Recommendation',
+      eaRecUnconfirmedBadge: 'EA Recommendation (Unconfirmed)',
+      eaRecMatchesConfirmed: 'Matches Confirmed Classification',
+      eaRecRecommendedLabel: 'Recommended Classification:',
+      eaRecWhy: 'Architectural Rationale (Why):',
+      eaRecSeparation: 'Recommended Separation of Responsibilities:',
+      eaRecKeyQuestions: 'Key Workshop Questions to Validate:',
+      eaRecPrefillBtn: 'Pre-fill Confirmation Form with EA Recommendation',
+      eaRecPrefilledToast: 'Pre-filled form with EA recommendation. Review and click Confirm Final Classification.',
+      eaRecInventoryPrefix: 'EA Rec:'
     },
 
     ar: {
@@ -981,7 +1114,19 @@ window.I18n = {
       toastQuestionSaved: 'تم حفظ السؤال',
       toastQuestionToggled: 'تم تحديث حالة السؤال',
       toastCopied: 'تم نسخ المخطط المعماري إلى الحافظة',
-      toastCopyFailed: 'تعذر النسخ؛ استخدم زر التنزيل بدلاً من ذلك.'
+      toastCopyFailed: 'تعذر النسخ؛ استخدم زر التنزيل بدلاً من ذلك.',
+
+      // EA Recommendations
+      eaRecTitle: 'توصية كبير المعماريين المؤسسيين (EA)',
+      eaRecUnconfirmedBadge: 'توصية معمارية (غير مؤكدة)',
+      eaRecMatchesConfirmed: 'يطابق التصنيف المؤكد',
+      eaRecRecommendedLabel: 'التصنيف الموصى به:',
+      eaRecWhy: 'المبرر المعماري (لماذا):',
+      eaRecSeparation: 'فصل المسؤوليات الموصى به:',
+      eaRecKeyQuestions: 'الأسئلة المحورية للتحقق في الورشة:',
+      eaRecPrefillBtn: 'تعبئة نموذج التأكيد بالتوصية المعمارية',
+      eaRecPrefilledToast: 'تمت تعبئة النموذج بالتوصية المعمارية. راجعها ثم اضغط تأكيد التصنيف النهائي.',
+      eaRecInventoryPrefix: 'توصية EA:'
     }
   }
 };

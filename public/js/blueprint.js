@@ -128,11 +128,11 @@ window.BlueprintView = {
                           .map(
                             (e) => `
                           <tr>
-                            <td><a href="#" class="dep-open-link" data-cid="${e.source_concern_id}" style="font-weight:600;color:var(--primary);">${App.esc(e.source_name)}</a></td>
+                            <td><a href="#" class="dep-open-link" data-cid="${e.source_concern_id}" style="font-weight:600;color:var(--primary);">${App.esc(I18n.concernName(e.source_name))}</a></td>
                             <td>
                               ${
                                 e.target_concern_id
-                                  ? `<a href="#" class="dep-open-link" data-cid="${e.target_concern_id}" style="font-weight:600;color:var(--primary);">${App.esc(e.target_concern_name || e.target_name)}</a>`
+                                  ? `<a href="#" class="dep-open-link" data-cid="${e.target_concern_id}" style="font-weight:600;color:var(--primary);">${App.esc(I18n.concernName(e.target_concern_name || e.target_name))}</a>`
                                   : `<strong>${App.esc(e.target_name)}</strong> <span class="badge badge-unclassified">${App.esc(I18n.t('external'))}</span>`
                               }
                             </td>

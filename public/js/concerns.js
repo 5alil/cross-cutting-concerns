@@ -89,15 +89,22 @@ window.ConcernsView = {
                               <tr>
                                 <td>
                                   <a href="#" class="open-concern-link" data-id="${r.id}" style="font-weight:700;color:var(--primary);text-decoration:none;">
-                                    ${App.esc(r.name)}
+                                    ${App.esc(I18n.concernName(r.name))}
                                   </a>
                                   <div style="font-size:11px;color:var(--text-subtle);margin-top:2px;">
                                     ${App.esc(I18n.t('depsCount', { count: r.dependency_count }))} &middot; ${App.esc(I18n.t('decisionsCount', { count: r.total_decisions }))}
                                   </div>
                                 </td>
-                                <td style="max-width:260px;color:var(--text-muted);">${App.esc(r.description || '—')}</td>
+                                <td style="max-width:260px;color:var(--text-muted);">${App.esc(I18n.concernDesc(r.name, r.description) || '—')}</td>
                                 <td>${App.esc(I18n.category(r.category_name))}</td>
-                                <td>${App.classificationBadges(r)}</td>
+                                <td>
+                                  ${App.classificationBadges(r)}
+                                  ${
+                                    !r.classification_confirmed && Array.isArray(r.ea_recommended_types) && r.ea_recommended_types.length > 0
+                                      ? `<div style="font-size:11px;color:var(--text-subtle);margin-top:4px;">${App.esc(I18n.t('eaRecInventoryPrefix'))} ${r.ea_recommended_types.map((t) => App.esc(I18n.classification(t))).join(' + ')}</div>`
+                                      : ''
+                                  }
+                                </td>
                                 <td>${App.statusBadge(r.status)}</td>
                                 <td style="min-width:140px;">
                                   <div style="font-weight:600;margin-bottom:4px;">${r.answered_count} / ${r.total_questions}</div>
@@ -352,7 +359,7 @@ window.ConcernsView = {
 
       App.setBreadcrumbs([
         { label: I18n.t('navConcerns'), onClick: () => App.navigate('concerns') },
-        { label: concern.name }
+        { label: I18n.concernName(concern.name) }
       ]);
 
       const p = concern.progress;
@@ -379,11 +386,11 @@ window.ConcernsView = {
           <div class="assessment-header-top">
             <div>
               <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                <h1 class="page-title" style="margin:0;">${App.esc(concern.name)}</h1>
+                <h1 class="page-title" style="margin:0;">${App.esc(I18n.concernName(concern.name))}</h1>
                 ${App.statusBadge(concern.status)}
                 ${App.classificationBadges(concern)}
               </div>
-              <p class="page-subtitle">${App.esc(I18n.category(concern.category_name))} &mdash; ${App.esc(concern.description || '—')}</p>
+              <p class="page-subtitle">${App.esc(I18n.category(concern.category_name))} &mdash; ${App.esc(I18n.concernDesc(concern.name, concern.description) || '—')}</p>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <select class="select" id="headerStatusSelect" style="width:auto;">
@@ -478,8 +485,61 @@ window.ConcernsView = {
     }
   },
 
+  renderEaRecommendationCard(concern, showPrefillBtn = false) {
+    const rec = concern.eaRecommendation;
+    if (!rec) return '';
+    const isAr = I18n.isRtl();
+    const rationale = isAr ? rec.rationaleAr || rec.rationale : rec.rationale;
+    const separation = isAr ? rec.separationAr || rec.separation : rec.separation;
+    const confirmedTypes = (concern.classifications || []).map((c) => c.classification_type).sort();
+    const recTypesSorted = [...rec.types].sort();
+    const matchesConfirmed =
+      concern.classification_confirmed &&
+      confirmedTypes.length === recTypesSorted.length &&
+      confirmedTypes.every((t, i) => t === recTypesSorted[i]);
+    const badgeHtml = matchesConfirmed
+      ? `<span class="badge badge-approved">${App.esc(I18n.t('eaRecMatchesConfirmed'))}</span>`
+      : `<span class="badge badge-awaiting">${App.esc(I18n.t('eaRecUnconfirmedBadge'))}</span>`;
+
+    return `
+      <div class="card" style="border-inline-start:4px solid var(--purple);background:#fcfaff;">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2 class="card-title">${App.esc(I18n.t('eaRecTitle'))}</h2>
+            ${badgeHtml}
+          </div>
+          ${
+            showPrefillBtn
+              ? `<button type="button" class="btn btn-sm btn-primary" id="prefillEaRecBtn">${App.esc(I18n.t('eaRecPrefillBtn'))}</button>`
+              : ''
+          }
+        </div>
+        <div class="card-body">
+          <p style="margin:0 0 8px;">
+            <strong>${App.esc(I18n.t('eaRecRecommendedLabel'))}</strong>
+            ${rec.types.map((t) => `<span class="badge badge-classified" style="margin-inline-start:4px;">${App.esc(I18n.classification(t))}</span>`).join(' ')}
+          </p>
+          <p style="margin:0 0 8px;">
+            <strong>${App.esc(I18n.t('eaRecWhy'))}</strong> ${App.esc(rationale)}
+          </p>
+          ${
+            separation
+              ? `<p style="margin:0 0 8px;"><strong>${App.esc(I18n.t('eaRecSeparation'))}</strong> ${App.esc(separation)}</p>`
+              : ''
+          }
+          ${
+            Array.isArray(rec.keyQuestions) && rec.keyQuestions.length > 0
+              ? `<p style="margin:0;font-size:12px;color:var(--text-subtle);"><strong>${App.esc(I18n.t('eaRecKeyQuestions'))}</strong> ${rec.keyQuestions.map((q) => App.esc(q)).join(', ')}</p>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+  },
+
   renderOverviewTab(concern, container) {
     container.innerHTML = `
+      ${this.renderEaRecommendationCard(concern, false)}
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">${App.esc(I18n.t('overviewTitle'))}</h2>
@@ -1314,6 +1374,8 @@ window.ConcernsView = {
         ${App.esc(I18n.t('classReviewNotice'))}
       </div>
 
+      ${this.renderEaRecommendationCard(concern, true)}
+
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">${App.esc(I18n.t('systemAnalysisTitle'))}</h2>
@@ -1464,6 +1526,29 @@ window.ConcernsView = {
     };
     checkboxes.forEach((cb) => cb.addEventListener('change', syncSep));
     syncSep();
+
+    const prefillBtn = document.getElementById('prefillEaRecBtn');
+    if (prefillBtn && concern.eaRecommendation) {
+      prefillBtn.addEventListener('click', () => {
+        const rec = concern.eaRecommendation;
+        const isAr = I18n.isRtl();
+        checkboxes.forEach((cb) => {
+          cb.checked = rec.types.includes(cb.value);
+        });
+        syncSep();
+        const form = document.getElementById('confirmClassificationForm');
+        const justEl = form.querySelector('[name="classification_justification"]');
+        const sepEl = form.querySelector('[name="multi_classification_separation"]');
+        if (justEl) {
+          justEl.value = isAr ? rec.rationaleAr || rec.rationale : rec.rationale;
+        }
+        if (sepEl && (rec.separation || rec.separationAr)) {
+          sepEl.value = isAr ? rec.separationAr || rec.separation : rec.separation;
+        }
+        App.showToast(I18n.t('eaRecPrefilledToast'), 'info');
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     document.getElementById('confirmClassificationForm').addEventListener('submit', async (e) => {
       e.preventDefault();

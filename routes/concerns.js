@@ -7,6 +7,7 @@ const {
   recordHistory
 } = require('../database/database');
 const { analyzeClassification, CLASSIFICATION_TYPES } = require('../services/classificationAnalyzer');
+const { getEaRecommendation } = require('../services/eaRecommendations');
 
 function getConcernSummaryRows(filters = {}) {
   const concerns = db
@@ -86,10 +87,12 @@ function getConcernSummaryRows(filters = {}) {
     };
     const dec = decMap[c.id] || { total_decisions: 0, accepted_decisions: 0, proposed_decisions: 0 };
     const classifications = classMap[c.id] || [];
+    const eaRec = getEaRecommendation(c.name);
     return {
       ...c,
       classification_confirmed: Boolean(c.classification_confirmed),
       classifications,
+      ea_recommended_types: eaRec ? eaRec.types : [],
       total_questions: st.total_questions,
       answered_count: st.answered_count,
       na_count: st.na_count,
@@ -343,6 +346,7 @@ router.get('/:id', (req, res) => {
     .all(id);
 
   const classificationAnalysis = analyzeClassification(enrichedAnswers);
+  const eaRecommendation = getEaRecommendation(concern.name);
 
   const totalQuestions = enrichedAnswers.length;
   const answeredCount = enrichedAnswers.filter((a) => a.answer_status === 'Answered').length;
@@ -363,6 +367,7 @@ router.get('/:id', (req, res) => {
     decisions: enrichedDecisions,
     history,
     classificationAnalysis,
+    eaRecommendation,
     progress: {
       total: totalQuestions,
       answered: answeredCount,

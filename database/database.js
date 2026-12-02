@@ -319,9 +319,53 @@ function initializeDatabase() {
   });
 
   seedAll();
+  db.pragma('user_version = 2');
+}
+
+function migrateSeedCatalogV2() {
+  const version = db.pragma('user_version', { simple: true });
+  if (version >= 2) return;
+
+  const migrateTx = db.transaction(() => {
+    const categoryIdByName = {};
+    for (const row of db.prepare('SELECT id, name FROM concern_categories').all()) {
+      categoryIdByName[row.name] = row.id;
+    }
+    const existingNames = new Set(
+      db.prepare('SELECT LOWER(name) AS lname FROM concerns').all().map((r) => r.lname)
+    );
+
+    const insertConcern = db.prepare(
+      `
+      INSERT INTO concerns (
+        name, description, category_id, status, classification_confirmed, workshop_notes
+      ) VALUES (?, ?, ?, 'Draft', 0, '')
+      `
+    );
+
+    for (const item of SAMPLE_CONCERNS) {
+      if (existingNames.has(item.name.toLowerCase())) continue;
+      const categoryId = categoryIdByName[item.category] || Object.values(categoryIdByName)[0];
+      const info = insertConcern.run(item.name, item.description || '', categoryId);
+      const concernId = info.lastInsertRowid;
+      syncQuestionsForConcern(concernId);
+      recordHistory({
+        concernId,
+        eventType: 'CONCERN_INITIALIZED',
+        entityType: 'concern',
+        entityId: concernId,
+        summary: `Added EA catalog concern "${item.name}" in Draft status with active assessment questionnaire.`
+      });
+    }
+
+    db.pragma('user_version = 2');
+  });
+
+  migrateTx();
 }
 
 initializeDatabase();
+migrateSeedCatalogV2();
 
 module.exports = {
   db,

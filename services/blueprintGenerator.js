@@ -1,5 +1,6 @@
 const { db } = require('../database/database');
 const { analyzeClassification } = require('./classificationAnalyzer');
+const { getEaRecommendation } = require('./eaRecommendations');
 
 function formatValue(val) {
   if (!val) return '';
@@ -135,6 +136,7 @@ function getBlueprintData() {
     );
 
     const analysis = analyzeClassification(answers);
+    const eaRecommendation = getEaRecommendation(c.name);
     const confirmedTypes = (classByConcern[c.id] || []).map((cl) => ({
       type: cl.classification_type,
       isPrimary: Boolean(cl.is_primary),
@@ -170,7 +172,14 @@ function getBlueprintData() {
       status: c.status,
       classificationConfirmed: Boolean(c.classification_confirmed),
       confirmedClassifications: c.classification_confirmed ? confirmedTypes : [],
-      recommendedClassifications: c.classification_confirmed ? [] : analysis.suggested,
+      recommendedClassifications: c.classification_confirmed
+        ? []
+        : analysis.suggested.length > 0
+          ? analysis.suggested
+          : eaRecommendation
+            ? eaRecommendation.types
+            : [],
+      eaRecommendation: eaRecommendation || null,
       classificationSuggestionNote: analysis.suggestionNote,
       classificationJustification: c.classification_justification,
       multiClassificationSeparation: c.multi_classification_separation,
